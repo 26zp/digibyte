@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>DIGIBYTE — Soluciones Tecnológicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@900&family=Raleway:wght@300&display=swap" rel="stylesheet">
+<style>
+#dgb-intro *, #dgb-intro *::before, #dgb-intro *::after {
+  margin:0; padding:0; box-sizing:border-box;
+}
+
+/* ═══════════════════════════════
+   OVERLAY PRINCIPAL — fondo blanco
+═══════════════════════════════ */
+#dgb-intro {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  background: #ffffff;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+/* suave gradiente radial gris muy claro al centro */
+#dgb-intro .db-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 50%, rgba(220,228,245,.7) 0%, transparent 68%),
+    radial-gradient(ellipse 130% 65% at 50% 115%, rgba(200,212,238,.4) 0%, transparent 55%);
+}
+
+/* grid sutil azul muy claro */
+#dgb-intro .db-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(27,42,90,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27,42,90,.045) 1px, transparent 1px);
+  background-size: 68px 68px;
+  animation: db-gp 7s ease-in-out infinite;
+}
+@keyframes db-gp { 0%,100%{opacity:.2} 50%{opacity:.6} }
+
+/* viñeta suave en bordes (blanca hacia gris muy suave) */
+#dgb-intro .db-vign {
+  position: absolute; inset: 0; pointer-events: none; z-index: 5;
+  background: radial-gradient(ellipse 100% 100% at 50% 50%,
+    transparent 50%, rgba(210,218,235,.55) 100%);
+}
+
+/* partículas flotantes (puntos navy muy suaves) */
+#dgb-intro .db-ptcl {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+#dgb-intro .db-p {
+  position: absolute; border-radius: 50%;
+  background: #1B2A5A; opacity: 0;
+  animation: db-float linear infinite;
+}
+@keyframes db-float {
+  0%   { transform:translateY(0) scale(1); opacity:0 }
+  8%   { opacity:.18 }
+  92%  { opacity:.05 }
+  100% { transform:translateY(-95vh) scale(0); opacity:0 }
+}
+
+/* ═══════════════════════════════
+   LÍNEAS DECORATIVAS HORIZONTALES
+═══════════════════════════════ */
+#dgb-intro .db-stripe {
+  position: absolute; left:0; right:0; height:1px;
+  background: linear-gradient(to right,
+    transparent 0%, rgba(27,42,90,.0) 5%,
+    rgba(27,42,90,.35) 20%, rgba(27,42,90,.65) 50%,
+    rgba(27,42,90,.35) 80%, rgba(27,42,90,.0) 95%, transparent 100%);
+  transform: scaleX(0); transform-origin: center;
+  animation: db-stripe-in .6s ease-out forwards;
+}
+#dgb-intro .db-stripe-t { top: calc(50% - clamp(52px,9vw,100px) - 20px); animation-delay:.15s; }
+#dgb-intro .db-stripe-b { top: calc(50% + clamp(52px,9vw,100px) + 20px); animation-delay:.25s; }
+@keyframes db-stripe-in { to{ transform:scaleX(1) } }
+
+/* ═══════════════════════════════
+   CORNERS
+═══════════════════════════════ */
+#dgb-intro .db-corner {
+  position: absolute;
+  width: clamp(22px,4vw,38px); height: clamp(22px,4vw,38px);
+  opacity: 0; animation: db-crn .4s ease-out 2.2s forwards;
+}
+#dgb-intro .db-corner::after {
+  content:''; position:absolute;
+  width:5px; height:5px; border-radius:50%;
+  background:#1B2A5A; box-shadow:0 0 8px rgba(27,42,90,.4); opacity:.8;
+}
+#dgb-intro .db-tl { top:clamp(16px,3vw,28px); left:clamp(16px,3vw,28px);   border-top:1.5px solid #1B2A5A; border-left:1.5px solid #1B2A5A; }
+#dgb-intro .db-tr { top:clamp(16px,3vw,28px); right:clamp(16px,3vw,28px);  border-top:1.5px solid #1B2A5A; border-right:1.5px solid #1B2A5A; }
+#dgb-intro .db-bl { bottom:clamp(16px,3vw,28px); left:clamp(16px,3vw,28px);  border-bottom:1.5px solid #1B2A5A; border-left:1.5px solid #1B2A5A; }
+#dgb-intro .db-br { bottom:clamp(16px,3vw,28px); right:clamp(16px,3vw,28px); border-bottom:1.5px solid #1B2A5A; border-right:1.5px solid #1B2A5A; }
+#dgb-intro .db-tl::after, #dgb-intro .db-bl::after { left:-1px }
+#dgb-intro .db-tr::after, #dgb-intro .db-br::after { right:-1px }
+#dgb-intro .db-tl::after, #dgb-intro .db-tr::after { top:-1px }
+#dgb-intro .db-bl::after, #dgb-intro .db-br::after { bottom:-1px }
+@keyframes db-crn { to{ opacity:1 } }
+
+/* ═══════════════════════════════
+   HUD LATERALES
+═══════════════════════════════ */
+#dgb-intro .db-hud {
+  position: absolute; top:50%; height:1px;
+  width:0; transform:translateY(-50%); opacity:0;
+  animation: db-hud .7s ease-out 1.9s forwards;
+}
+#dgb-intro .db-hl { left:0;  background:linear-gradient(to right,  rgba(27,42,90,.5), transparent); }
+#dgb-intro .db-hr { right:0; background:linear-gradient(to left,   rgba(27,42,90,.5), transparent); }
+@keyframes db-hud { to{ width:min(20vw,180px); opacity:.6 } }
+
+#dgb-intro .db-hdot {
+  position:absolute; top:50%; transform:translateY(-50%);
+  width:5px; height:5px; border-radius:50%;
+  background:#1B2A5A; box-shadow:0 0 8px rgba(27,42,90,.35);
+  opacity:0; animation:db-crn .3s ease-out 2.55s forwards;
+}
+#dgb-intro .db-hdl { left:min(20vw,180px) }
+#dgb-intro .db-hdr { right:min(20vw,180px) }
+
+/* ═══════════════════════════════
+   BARRA INFERIOR
+═══════════════════════════════ */
+#dgb-intro .db-bar {
+  position:absolute; bottom:0; left:0; right:0;
+  height:3px; background:rgba(27,42,90,.08); overflow:hidden;
+}
+#dgb-intro .db-bfill {
+  height:100%; width:0;
+  background:linear-gradient(to right,
+    transparent, #1B2A5A 20%, #2E4299 50%, #1B2A5A 80%, transparent);
+  box-shadow: 0 0 14px rgba(27,42,90,.3);
+  animation: db-bar 1.05s ease-out 1.5s forwards;
+}
+@keyframes db-bar { to{ width:100% } }
+
+/* ═══════════════════════════════
+   LOGO
+═══════════════════════════════ */
+#dgb-intro .db-logo {
+  position:relative; z-index:10;
+  display:flex; flex-direction:column; align-items:center;
+  padding:0 clamp(14px,5vw,48px);
+  width:100%;
+}
+
+#dgb-intro .db-nwrap {
+  position:relative; overflow:hidden;
+}
+
+/* DIGIBYTE — navy igual que el logo real */
+#dgb-intro .db-name {
+  font-weight:900;
+  font-size: clamp(36px,11vw,116px);
+  letter-spacing:.095em;
+  white-space:nowrap;
+  background: linear-gradient(175deg, #2E4299 0%, #1B2A5A 42%, #0c1735 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  position:relative; z-index:2;
+  clip-path: inset(0 100% 0 0);
+  filter: drop-shadow(0 2px 4px rgba(27,42,90,.18));
+}
+
+/* halo suave detrás del nombre */
+#dgb-intro .db-name-halo {
+  position:absolute; inset:-20% -5%;
+  background:radial-gradient(ellipse 80% 100% at 50% 50%,
+    rgba(200,212,238,.5) 0%, transparent 70%);
+  pointer-events:none; z-index:1;
+  opacity:0; animation:db-halo-in .5s ease-out 1.65s forwards;
+}
+@keyframes db-halo-in { to{opacity:1} }
+
+/* beam — línea de energía navy */
+#dgb-intro .db-beam {
+  position:absolute; top:-4%; bottom:-4%;
+  width:clamp(3px,.5vw,5px);
+  left:0; z-index:3; opacity:0; border-radius:3px;
+  background:linear-gradient(to bottom,
+    transparent 0%, rgba(27,42,90,.7) 20%,
+    #2E4299 50%, rgba(27,42,90,.7) 80%, transparent 100%);
+  box-shadow:
+    0 0 10px 3px rgba(46,66,153,.5),
+    0 0 26px 7px rgba(27,42,90,.25);
+}
+
+/* divisor */
+#dgb-intro .db-line {
+  width:100%; height:2px;
+  margin-top:clamp(5px,1.2vw,10px);
+  background:linear-gradient(to right,
+    transparent, #1B2A5A 16%, #2E4299 50%, #1B2A5A 84%, transparent);
+  box-shadow:0 0 10px rgba(27,42,90,.2);
+  transform:scaleX(0); transform-origin:center;
+}
+
+/* subtítulo */
+#dgb-intro .db-sub {
+  font-family:'Raleway',sans-serif; font-weight:300;
+  font-size:clamp(8.5px,1.7vw,14.5px);
+  letter-spacing:clamp(.3em,.55vw,.52em);
+  color:rgba(27,42,90,.6);
+  text-transform:uppercase;
+  margin-top:clamp(6px,1.4vw,12px);
+  opacity:0; transform:translateY(10px);
+}
+
+/* destello navy al completarse */
+@keyframes db-flash {
+  0%   { filter:drop-shadow(0 2px 4px rgba(27,42,90,.18)) }
+  28%  { filter:drop-shadow(0 0 0 transparent)
+                drop-shadow(0 0 40px rgba(27,42,90,.5))
+                brightness(1.25) }
+  100% { filter:drop-shadow(0 2px 4px rgba(27,42,90,.18)) }
+}
+
+/* sparks */
+#dgb-intro .db-sparks {
+  position:absolute; inset:0;
+  pointer-events:none; overflow:hidden; z-index:14;
+}
+
+/* ═══════════════════════════════
+   SALIDA
+═══════════════════════════════ */
+#dgb-intro.db-exit {
+  animation:db-out .9s cubic-bezier(.77,0,.18,1) forwards;
+}
+@keyframes db-out {
+  0%   { opacity:1; transform:scale(1) }
+  100% { opacity:0; transform:scale(1.04); pointer-events:none }
+}
+</style>
+</head>
+<body>
+
+<div id="dgb-intro">
+  <div class="db-bg"></div>
+  <div class="db-grid"></div>
+  <div class="db-vign"></div>
+  <div class="db-ptcl" id="db-ptcl"></div>
+
+  <div class="db-stripe db-stripe-t"></div>
+  <div class="db-stripe db-stripe-b"></div>
+
+  <div class="db-corner db-tl"></div>
+  <div class="db-corner db-tr"></div>
+  <div class="db-corner db-bl"></div>
+  <div class="db-corner db-br"></div>
+
+  <div class="db-hud db-hl"></div>
+  <div class="db-hud db-hr"></div>
+  <div class="db-hdot db-hdl"></div>
+  <div class="db-hdot db-hdr"></div>
+
+  <div class="db-sparks" id="db-sparks"></div>
+
+  <div class="db-logo">
+    <div class="db-nwrap" id="db-nwrap">
+      <div class="db-name-halo"></div>
+      <div class="db-name" id="db-name">DIGIBYTE</div>
+      <div class="db-beam" id="db-beam"></div>
+    </div>
+    <div class="db-line" id="db-line"></div>
+    <div class="db-sub"  id="db-sub">Soluciones Tecnológicas</div>
+  </div>
+
+  <div class="db-bar"><div class="db-bfill"></div></div>
+</div>
+
+<!-- TU CONTENIDO VA AQUÍ -->
+<div id="dgb-main" style="opacity:0;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center;width:100vw;height:100vh;background:#fff;">
+  <p style="color:#1B2A5A;font-family:'Nunito Sans',sans-serif;font-weight:900;font-size:clamp(22px,5vw,42px);letter-spacing:.1em;">DIGIBYTE</p>
+</div>
+
+<script>
+(function(){
+  /* partículas */
+  const ptcl = document.getElementById('db-ptcl');
+  function mkP(){
+    const el = document.createElement('div');
+    el.className = 'db-p';
+    const s = 1.5 + Math.random()*3.5;
+    el.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:-6px;`
+      +`animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*4}s`;
+    ptcl.appendChild(el);
+    setTimeout(()=>el.remove(), 26000);
+  }
+  for(let i=0;i<30;i++) mkP();
+  setInterval(mkP, 1000);
+
+  /* sparks */
+  const sparksEl = document.getElementById('db-sparks');
+  function burst(cx, cy, n, cols){
+    cols = cols||['#1B2A5A','#2E4299','#243572'];
+    for(let i=0;i<n;i++){
+      const el  = document.createElement('div');
+      const sz  = 1.5 + Math.random()*3.5;
+      const ang = Math.random()*Math.PI*2;
+      const d   = 40 + Math.random()*160;
+      const dx  = Math.cos(ang)*d, dy = Math.sin(ang)*d - 25;
+      const col = cols[Math.floor(Math.random()*cols.length)];
+      el.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;`
+        +`width:${sz}px;height:${sz}px;border-radius:50%;`
+        +`background:${col};box-shadow:0 0 5px ${col};pointer-events:none`;
+      sparksEl.appendChild(el);
+      el.animate(
+        [{opacity:.9,transform:'translate(0,0) scale(1)'},
+         {opacity:0, transform:`translate(${dx}px,${dy}px) scale(0)`}],
+        {duration:500+Math.random()*450,easing:'ease-out',fill:'forwards'}
+      ).onfinish=()=>el.remove();
+    }
+  }
+
+  /* refs */
+  const intro  = document.getElementById('dgb-intro');
+  const nwrap  = document.getElementById('db-nwrap');
+  const nameEl = document.getElementById('db-name');
+  const beamEl = document.getElementById('db-beam');
+  const lineEl = document.getElementById('db-line');
+  const subEl  = document.getElementById('db-sub');
+  const mainEl = document.getElementById('dgb-main');
+
+  function runIntro(){
+    const startDelay = 420;
+    const sweepDur   = 1450;
+    const start      = performance.now();
+
+    nameEl.style.clipPath = 'inset(0 100% 0 0)';
+    beamEl.style.opacity  = '0';
+    beamEl.style.left     = '0px';
+
+    function frame(now){
+      const elapsed = now - start - startDelay;
+      if(elapsed < 0){ requestAnimationFrame(frame); return; }
+
+      const raw = Math.min(elapsed/sweepDur, 1);
+      const t   = 1 - Math.pow(1-raw, 3);
+
+      nameEl.style.clipPath = `inset(0 ${((1-t)*100).toFixed(2)}% 0 0)`;
+
+      const ww = nwrap.offsetWidth;
+      const bw = beamEl.offsetWidth || 4;
+      beamEl.style.left    = (t*(ww-bw))+'px';
+      beamEl.style.opacity = (raw>0.02 && raw<0.97) ? '1' : '0';
+
+      /* chispas durante barrido */
+      if(raw>0.06 && raw<0.94 && Math.random()<0.09){
+        const r  = nwrap.getBoundingClientRect();
+        const cx = r.left + t*(ww-bw) + bw/2;
+        const cy = r.top  + Math.random()*r.height;
+        burst(cx, cy, 3, ['#1B2A5A','#2E4299','#3a5fbb']);
+      }
+
+      if(raw < 1){ requestAnimationFrame(frame); return; }
+
+      /* REVEAL COMPLETO */
+      beamEl.style.opacity  = '0';
+      nameEl.style.clipPath = 'inset(0 0% 0 0)';
+      nameEl.style.animation = 'db-flash .8s ease-out forwards';
+
+      const r  = nameEl.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top  + r.height/2;
+      burst(cx, cy, 50, ['#1B2A5A','#2E4299','#243572','#3a5fbb']);
+      setTimeout(()=>{
+        burst(r.left+r.width*.18, cy-5, 18, ['#1B2A5A','#2E4299']);
+        burst(r.left+r.width*.82, cy-5, 18, ['#1B2A5A','#2E4299']);
+      }, 100);
+
+      lineEl.style.transition = 'transform .55s ease-out .1s';
+      lineEl.style.transform  = 'scaleX(1)';
+
+      subEl.style.transition  = 'opacity .65s ease-out .3s, transform .65s ease-out .3s';
+      subEl.style.opacity     = '1';
+      subEl.style.transform   = 'translateY(0)';
+
+      setTimeout(exitIntro, 4200);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function exitIntro(){
+    intro.classList.add('db-exit');
+    setTimeout(()=>{
+      intro.style.display  = 'none';
+      mainEl.style.opacity = '1';
+    }, 920);
+  }
+
+  if(document.readyState==='complete') runIntro();
+  else window.addEventListener('load', runIntro);
+})();
+</script>
+</body>
+</html>
